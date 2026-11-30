@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { ArrowRight, ChevronRight, Check } from 'lucide-react'
-import { PRACTICE_AREAS } from '../data/firmData'
+import { PRACTISE_AREAS } from '../data/firmData'
 
-function PracticeAreas() {
-  const [activeArea, setActiveArea] = useState(PRACTICE_AREAS[0])
+function PractiseAreas() {
+  const [activeArea, setActiveArea] = useState(PRACTISE_AREAS[0])
 
   return (
     <section id="practice-areas" className="scroll-mt-20 border-b border-stone-200 bg-ivory py-24">
@@ -25,11 +25,11 @@ function PracticeAreas() {
 
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
           <div className="space-y-2 lg:col-span-5">
-            {PRACTICE_AREAS.map((practice) => {
-              const isSelected = activeArea.id === practice.id
+            {PRACTISE_AREAS.map((practise) => {
+              const isSelected = activeArea.id === practise.id
               return (
                 <button
-                  key={practice.id}
+                  key={practise.id}
                   type="button"
                   onClick={() => setActiveArea(practice)}
                   className={`group flex w-full cursor-pointer items-center justify-between rounded-lg border p-5 text-left transition-all duration-200 ${
@@ -44,7 +44,7 @@ function PracticeAreas() {
                         isSelected ? 'text-gold-600' : 'text-stone-400 group-hover:text-slate-600'
                       }`}
                     >
-                      {practice.number}
+                      {practise.number}
                     </span>
                     <div>
                       <h3
@@ -52,9 +52,9 @@ function PracticeAreas() {
                           isSelected ? 'font-medium text-slate-900' : 'text-slate-700 group-hover:text-slate-900'
                         }`}
                       >
-                        {practice.title}
+                        {practise.title}
                       </h3>
-                      <p className="mt-0.5 line-clamp-1 text-xs text-stone-500">{practice.summary}</p>
+                      <p className="mt-0.5 line-clamp-1 text-xs text-stone-500">{practise.summary}</p>
                     </div>
                   </div>
                   <ChevronRight
@@ -120,4 +120,4 @@ function PracticeAreas() {
   )
 }
 
-export default PracticeAreas
+export default PractiseAreas

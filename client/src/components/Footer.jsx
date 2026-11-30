@@ -1,4 +1,4 @@
-import { PRACTICE_AREAS, FIRM_CONTACT } from '../data/firmData'
+import { PRACTISE_AREAS, FIRM_CONTACT } from '../data/firmData'
 
 const firmLinks = [
   { label: 'Institutional Heritage', href: '#firm' },
@@ -45,7 +45,7 @@ function Footer() {
           <nav aria-label="Practice areas" className="space-y-3 md:col-span-2">
             <h4 className={headingClass}>Practice Areas</h4>
             <ul className="space-y-2">
-              {PRACTICE_AREAS.map((area) => (
+              {PRACTISE_AREAS.map((area) => (
                 <li key={area.id}>
                   <a href="#practice-areas" className={linkClass}>
                     {area.title}

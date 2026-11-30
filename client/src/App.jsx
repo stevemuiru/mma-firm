@@ -1,6 +1,6 @@
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
-import PracticeAreas from './components/PractiseArea';
+import PractiseAreas from './components/PractiseAreas';
 import Aboutfirm from './components/AboutFirm';
 import Attorney from './components/Attorney';
 import Contact from './components/Contact';
@@ -11,7 +11,7 @@ function App() {
   <>
   <Navbar />
   <Hero />
-  <PracticeAreas />
+  <PractiseAreas />
   <Aboutfirm />
   <Attorney />
   <Contact />

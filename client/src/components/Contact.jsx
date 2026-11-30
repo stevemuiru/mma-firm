@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Mail, Phone, MapPin, Clock, Info, CheckCircle2 } from 'lucide-react'
-import { PRACTICE_AREAS, FIRM_CONTACT } from '../data/firmData'
+import { PRACTISE_AREAS, FIRM_CONTACT } from '../data/firmData'
 
 const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:3000'
 
@@ -71,7 +71,6 @@ function Contact() {
   return (
     <section id="contact" className="scroll-mt-20 border-b border-stone-200 bg-white py-24">
       <div className="mx-auto max-w-7xl px-6 sm:px-8">
-        {/* Section header */}
         <div className="mb-16 max-w-3xl">
           <span className="mb-3 block text-xs font-semibold uppercase tracking-[0.2em] text-gold-600">
             Engagement &amp; Inquiry
@@ -86,7 +85,6 @@ function Contact() {
         </div>
 
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
-          {/* Form column */}
           <div className="rounded-xl border border-stone-200 bg-ivory p-8 sm:p-10 lg:col-span-7">
             {status === 'sent' ? (
               <div className="space-y-4 py-8 text-center">
@@ -189,7 +187,7 @@ function Contact() {
                     onChange={handleChange}
                     className={inputClass(false)}
                   >
-                    {PRACTICE_AREAS.map((area) => (
+                    {PRACTISE_AREAS.map((area) => (
                       <option key={area.id} value={area.title}>
                         {area.title}
                       </option>
@@ -243,7 +241,7 @@ function Contact() {
             )}
           </div>
 
-          {/* Office column */}
+          
           <div className="space-y-6 lg:col-span-5">
             <h3 className="font-serif text-xl font-normal text-slate-900">Primary Office Chambers</h3>
             <div className="space-y-4 rounded-xl border border-stone-200 bg-ivory p-6">

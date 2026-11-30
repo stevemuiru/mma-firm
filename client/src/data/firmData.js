@@ -2,7 +2,7 @@ import attorneyPhoto from '../assets/images/lawyer.jpeg'
 
 const LEAD_PARTNER = 'Kennedy Muri Mbugua'
 
-export const PRACTICE_AREAS = [
+export const PRACTISE_AREAS = [
   {
     id: 'commercial-litigation',
     number: '01',
