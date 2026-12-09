@@ -1,9 +1,11 @@
 import 'dotenv/config'
 import express from 'express'
 import cors from 'cors'
+import { sendEnquiryEmail } from './mailer.js'
 
 const app = express()
 const PORT = process.env.PORT || 3000
+
 
 app.use(cors({ origin: process.env.CLIENT_URL }))
 app.use(express.json())
@@ -30,18 +32,22 @@ function validateEnquiry(body) {
   return errors
 }
 
-app.post('/api/enquiries', (req, res) => {
+app.post('/api/enquiries', async (req, res) => {
   const errors = validateEnquiry(req.body ?? {})
 
   if (Object.keys(errors).length > 0) {
     return res.status(400).json({ errors })
   }
 
-  
-  console.log('New enquiry:', req.body)
-
-  res.status(201).json({ message: 'Enquiry received' })
+  try {
+    await sendEnquiryEmail(req.body)
+    res.status(201).json({ message: 'Enquiry received' })
+  } catch (err) {
+    console.error('Failed to send enquiry email:', err)
+    res.status(500).json({ message: 'Could not send your enquiry' })
+  }
 })
+
 
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`)
